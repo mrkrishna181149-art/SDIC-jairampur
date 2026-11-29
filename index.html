@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SDI College | Official Website</title>
+    <style>
+            * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #292727;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: #082567;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+        nav{
+            height:80px;
+            align-items:center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin-top:40px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f8d405;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 550px;
+            background:
+                linear-gradient(rgba(0, 30, 80, 0.75), rgba(0, 30, 80, 0.75)),
+                url("https://images.unsplash.com/photo-1574542303384-d07d589af2cd?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero-content h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 21px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #ffd700;
+            color: #082567;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            color:black;
+        }
+
+        /* Common Section */
+        section {
+            padding: 70px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #082567;
+            font-size: 50px;
+            margin-bottom: 40px;
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        /* About */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .about-text h2 {
+            color: #082567;
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            font-weight:bold;
+        }
+
+        /* Courses */
+        .courses {
+            background: #eef3f9;
+        }
+
+        .course-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            background:#ffd700;
+        }
+
+        .course-card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .course-card h3 {
+            color: #082567;
+            margin-bottom: 10px;
+        }
+
+        /* Facilities */
+        .facility-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .facility {
+            background: #082567;
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .facility:hover{
+            transform: translateY(-8px);
+            
+            
+            box-shadow:10px 20px 20px #21154e;
+        }
+        
+        
+        .facility h3 {
+            margin: 10px 0;
+            color: #ffd700;
+        }
+
+        .facility .icon {
+            font-size: 40px;
+        }
+
+        /* Notice */
+        .notice-section {
+            background: #eef3f9;
+        }
+
+        .notice-box {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .notice {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .notice:last-child {
+            border-bottom: none;
+        }
+
+        .date {
+            color: #d00;
+            font-weight: bold;
+        }
+
+       
+
+        /* Admission */
+        .admission {
+            background: #082567;
+            color: white;
+        }
+
+        .admission .section-title {
+            color: white;
+        }
+
+        form {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        form button {
+            background: #082567;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        form button:hover {
+            background: #1045a0;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-box h3 {
+            color: #082567;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #061a45;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer h2 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .social {
+            margin: 15px 0;
+        }
+
+        .social a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .social a:hover {
+            color: #ffd700;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .course-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .facility-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .faculty-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .course-container,
+            .facility-container,
+            .faculty-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+</style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            SDI <span>COLLEGE</span> Bhadohi
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Academic program</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#notice">Notices</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to Sita Devi intermediate College <br>Jairampur,Bhadohi</h1>
+
+            <p>
+                Education • Excellence • Innovation
+            </p>
+
+            <a href="#" class="btn">Apply Now</a>
+            <a href="#courses" class="btn">Explore Courses</a>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about">
+
+        <h2 class="section-title">About Our College</h2>
+
+        <div class="about">
+
+            <img
+                src="https://imgs.search.brave.com/Gnhw4NVvZuo8nMF-ww_dboSjazGjdMwbs0PcNtTvRYI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdG9y/YWdlLmdvb2dsZWFw/aXMuY29tL2Rkem9u/ZS1pbi9FRFUvc2No/LXB1YmxpYy9nYWxs/ZXJ5LzEwMDAwMDAw/MDAzL2MzLmpwZw"
+                alt="College Campus">
+
+            <div class="about-text">
+
+                <h2>SDI College</h2>
+
+                <p>
+                    <b>SDI College </b><i>is a leading educational institution
+                    committed to providing quality education and creating
+                    future leaders.</i>
+                </p>
+
+                <p><i>
+                    Our college provides a modern learning environment,
+                    experienced faculty members, and various 
+                    extracurricular activities.
+                </i></p>
+
+                <p><i>
+                    We believe that education is not only about academic
+                    knowledge but also about developing confidence,
+                    creativity and leadership skills.
+                </i></p>
+                <p> 
+                
+<strong>SITA DEVI INTERMEDIATE COLLEGE </strong><i>was established in</i><b>1978.</b> 
+<i>It is located in Rural area. It is located in BHADOHI block of BHADOHI district of Uttar Pradesh.
+     The school consists of Grades from 9th to 12th.
+     The school is Co-educational. In this school academic session starts in April.</i>
+</br></p>
+                <a href="#contact" class="btn">Contact Us</a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+
+        <h2 class="section-title">Academic programs</h2>
+
+        <div class="course-container">
+
+            <div class="course-card">
+                <div class="icon">📚</div>
+                <h3> Primary School<br> Classes 1-5</h3>
+                <p>
+                    Strong foundation in English, Hindi, Mathematics, EVS, Science, and General Knowledge.
+            </div>
+
+            <div class="course-card">
+                <div class="icon">🎓 </div>
+                <h3> Middle School<br>Classes 6-8</h3>
+                <p>
+                   Concept-based learning with Mathematics, Science, Social Science, Languages and Computer Education.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div class="icon">🏫 </div>
+                <h3>Secondary School<br>Classes 9-10</h3>
+                <p>
+                    Comprehensive academic preparation with core 
+                    subjects, practical learning and skill development.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div class="icon">🎯 </div>
+                <h3>Senior Secondary<br>Classes 11-12</h3>
+                <p>
+                    Stream-based education such as Science, Commerce and 
+                    Humanities, depending on the school's offerings.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div class="icon">⚖️</div>
+                <h3>Science</h3>
+                <p>
+                    Physics, Chemistry, Mathematics, Biology
+                </p>
+            </div>
+
+            <div class="course-card">
+                <div class="icon">🎨</div>
+                <h3>Arts / Humanities</h3>
+                <p>
+                   History, Political science, Geography, sociology
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Facilities -->
+    <section id="facilities">
+
+        <h2 class="section-title">Our Facilities</h2>
+
+        <div class="facility-container">
+
+            <div class="facility">
+                <div class="icon">🔒 </div>
+                <h3>Security & Safety</h3>
+                <p>
+                    CCTV surveillance and secure campus environment.
+                </p>
+            </div>
+
+            <div class="facility">
+                <div class="icon">💧 </div>
+                <h3>Clean Drinking Water </h3>
+                <p>
+                   Safe and clean drinking water facilities.
+            </div>
+
+            <div class="facility">
+                <div class="icon">🏃</div>
+                <h3>Sports</h3>
+                <p>
+                    Indoor and outdoor sports facilities.
+                </p>
+            </div>
+
+            <div class="facility">
+                <div class="icon">🔬</div>
+                <h3>Science Laboratories</h3>
+                <p>
+                   Physics, Chemistry and Biology labs for practical learning.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Notice Section -->
+    <section class="notice-section" id="notice">
+
+        <h2 class="section-title">Latest Notices</h2>
+
+        <div class="notice-box">
+
+            <div class="notice">
+                <span class="date">07 Sep 2026</span>
+                <p>
+                    Admission form submission has started for the new academic session.
+                </p>
+            </div>
+
+            <div class="notice">
+                <span class="date">01 Sep 2026</span>
+                <p>
+                    Regular classes for all first-year students will begin from Monday.
+                </p>
+            </div>
+
+            <div class="notice">
+                <span class="date">25 Aug 2026</span>
+                <p>
+                    Scholarship application forms are now available.
+                </p>
+            </div>
+
+            <div class="notice">
+                <span class="date">20 Aug 2026</span>
+                <p>
+                    College annual sports competition registration is open.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    
+    
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <div class="contact-container">
+
+            <div class="contact-box">
+                <h3>📍 Address</h3>
+                <p>
+                    SDI College Road,<br>
+                    Jairampur, Bhadohi, Uttar Pradesh
+                </p>
+            </div>
+
+            <div class="contact-box">
+                <h3>📞 Phone</h3>
+                <p>
+                    +91 6388500374
+                </p>
+            </div>
+
+            <div class="contact-box">
+                <h3>📧 Email</h3>
+                <p>
+                    info@SDIcollege.edu
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>SDI COLLEGE</h2>
+
+        <p>
+            Empowering Students Through Quality Education
+        </p>
+
+        <div class="social">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+            <a href="#">LinkedIn</a>
+        </div>
+
+        <p>
+            © 2026 SDI College. All Rights Reserved. Developed by <b>Pradeep maurya</b>
+        </p>
+
+    </footer>
+
+
+    
+</body>
+</html>
